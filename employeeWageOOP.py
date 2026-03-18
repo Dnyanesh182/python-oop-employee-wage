@@ -1,6 +1,12 @@
-# UC3 – Initialize Company Object using Constructor
+# UC4 – Implement Method to Simulate Employee Attendance
+
+import random
 
 class EmployeeWageBuilder:
+
+    ABSENT = 0
+    PART_TIME = 1
+    FULL_TIME = 2
 
     def __init__(self, company_name, wage_per_hour, max_days, max_hours):
         self.company_name = company_name
@@ -8,12 +14,18 @@ class EmployeeWageBuilder:
         self.max_days = max_days
         self.max_hours = max_hours
 
-        print(f"{self.company_name} Employee Wage Object Created")
+    def check_attendance(self):
+        return random.randint(0, 2)
 
 
-# create company objects
-company1 = EmployeeWageBuilder("TCS", 20, 20, 100)
-company2 = EmployeeWageBuilder("Infosys", 25, 22, 110)
+# test
+company = EmployeeWageBuilder("TCS", 20, 20, 100)
 
-print(company1.company_name, company1.wage_per_hour)
-print(company2.company_name, company2.wage_per_hour)
+attendance = company.check_attendance()
+
+if attendance == EmployeeWageBuilder.FULL_TIME:
+    print("Employee is Full Time")
+elif attendance == EmployeeWageBuilder.PART_TIME:
+    print("Employee is Part Time")
+else:
+    print("Employee is Absent")
