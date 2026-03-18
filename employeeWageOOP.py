@@ -1,4 +1,4 @@
-# UC4 – Implement Method to Simulate Employee Attendance
+# UC5 – Calculate Daily Wage using OOP Method
 
 import random
 
@@ -17,15 +17,23 @@ class EmployeeWageBuilder:
     def check_attendance(self):
         return random.randint(0, 2)
 
+    def calculate_daily_wage(self):
+        attendance = self.check_attendance()
+
+        if attendance == self.FULL_TIME:
+            hours = 8
+        elif attendance == self.PART_TIME:
+            hours = 4
+        else:
+            hours = 0
+
+        daily_wage = hours * self.wage_per_hour
+        return daily_wage
+
 
 # test
 company = EmployeeWageBuilder("TCS", 20, 20, 100)
 
-attendance = company.check_attendance()
+wage = company.calculate_daily_wage()
 
-if attendance == EmployeeWageBuilder.FULL_TIME:
-    print("Employee is Full Time")
-elif attendance == EmployeeWageBuilder.PART_TIME:
-    print("Employee is Part Time")
-else:
-    print("Employee is Absent")
+print("Daily Wage:", wage)
