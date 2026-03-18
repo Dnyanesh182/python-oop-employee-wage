@@ -1,18 +1,19 @@
-# UC2 – Define Class Variables for Wage Calculation
+# UC3 – Initialize Company Object using Constructor
 
 class EmployeeWageBuilder:
 
-    # class variables
-    WAGE_PER_HOUR = 20
-    MAX_WORKING_DAYS = 20
-    MAX_WORKING_HOURS = 100
+    def __init__(self, company_name, wage_per_hour, max_days, max_hours):
+        self.company_name = company_name
+        self.wage_per_hour = wage_per_hour
+        self.max_days = max_days
+        self.max_hours = max_hours
 
-    def __init__(self):
-        print("Employee Wage Builder Initialized")
+        print(f"{self.company_name} Employee Wage Object Created")
 
 
-builder = EmployeeWageBuilder()
+# create company objects
+company1 = EmployeeWageBuilder("TCS", 20, 20, 100)
+company2 = EmployeeWageBuilder("Infosys", 25, 22, 110)
 
-print("Wage Per Hour:", EmployeeWageBuilder.WAGE_PER_HOUR)
-print("Max Working Days:", EmployeeWageBuilder.MAX_WORKING_DAYS)
-print("Max Working Hours:", EmployeeWageBuilder.MAX_WORKING_HOURS)
+print(company1.company_name, company1.wage_per_hour)
+print(company2.company_name, company2.wage_per_hour)
