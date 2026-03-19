@@ -1,4 +1,4 @@
-# UC8 – Maintain Daily Wage Mapping using Dictionary
+# UC9 – Support Multiple Companies using Object Instances
 
 import random
 
@@ -52,11 +52,17 @@ class EmployeeWageBuilder:
         return total_wage
 
 
-# test
-company = EmployeeWageBuilder("TCS", 20, 20, 100)
+# create multiple company objects
+company_list = [
+    EmployeeWageBuilder("TCS", 20, 20, 100),
+    EmployeeWageBuilder("Infosys", 25, 22, 110),
+    EmployeeWageBuilder("Wipro", 18, 20, 90)
+]
 
-monthly_wage = company.compute_monthly_wage()
+# compute wages for all companies
+for company in company_list:
+    total_wage = company.compute_monthly_wage()
 
-print("Daily Wage List:", company.daily_wages)
-print("Daily Wage Map:", company.daily_wage_map)
-print("Monthly Wage:", monthly_wage)
+    print(f"\nCompany: {company.company_name}")
+    print("Daily Wages:", company.daily_wages)
+    print("Total Monthly Wage:", total_wage)
