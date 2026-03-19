@@ -1,4 +1,4 @@
-# UC7 – Store Daily Wages using List within the Class
+# UC8 – Maintain Daily Wage Mapping using Dictionary
 
 import random
 
@@ -14,6 +14,7 @@ class EmployeeWageBuilder:
         self.max_days = max_days
         self.max_hours = max_hours
         self.daily_wages = []
+        self.daily_wage_map = {}
 
     def check_attendance(self):
         return random.randint(0, 2)
@@ -42,7 +43,9 @@ class EmployeeWageBuilder:
             total_hours += hours
 
             daily_wage = hours * self.wage_per_hour
+
             self.daily_wages.append(daily_wage)
+            self.daily_wage_map[total_days] = daily_wage
 
             total_wage += daily_wage
 
@@ -54,5 +57,6 @@ company = EmployeeWageBuilder("TCS", 20, 20, 100)
 
 monthly_wage = company.compute_monthly_wage()
 
-print("Daily Wages:", company.daily_wages)
+print("Daily Wage List:", company.daily_wages)
+print("Daily Wage Map:", company.daily_wage_map)
 print("Monthly Wage:", monthly_wage)
