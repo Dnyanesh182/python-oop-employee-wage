@@ -1,4 +1,4 @@
-# UC6 – Compute Monthly Wage using Loop and Class Logic
+# UC7 – Store Daily Wages using List within the Class
 
 import random
 
@@ -13,6 +13,7 @@ class EmployeeWageBuilder:
         self.wage_per_hour = wage_per_hour
         self.max_days = max_days
         self.max_hours = max_hours
+        self.daily_wages = []
 
     def check_attendance(self):
         return random.randint(0, 2)
@@ -41,6 +42,8 @@ class EmployeeWageBuilder:
             total_hours += hours
 
             daily_wage = hours * self.wage_per_hour
+            self.daily_wages.append(daily_wage)
+
             total_wage += daily_wage
 
         return total_wage
@@ -51,4 +54,5 @@ company = EmployeeWageBuilder("TCS", 20, 20, 100)
 
 monthly_wage = company.compute_monthly_wage()
 
+print("Daily Wages:", company.daily_wages)
 print("Monthly Wage:", monthly_wage)
