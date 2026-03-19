@@ -1,4 +1,4 @@
-# UC9 – Support Multiple Companies using Object Instances
+# UC10 – Implement Final Wage Report Generator using OOP Design Principles
 
 import random
 
@@ -15,6 +15,7 @@ class EmployeeWageBuilder:
         self.max_hours = max_hours
         self.daily_wages = []
         self.daily_wage_map = {}
+        self.total_wage = 0
 
     def check_attendance(self):
         return random.randint(0, 2)
@@ -31,7 +32,6 @@ class EmployeeWageBuilder:
 
         total_days = 0
         total_hours = 0
-        total_wage = 0
 
         while total_days < self.max_days and total_hours < self.max_hours:
 
@@ -47,22 +47,36 @@ class EmployeeWageBuilder:
             self.daily_wages.append(daily_wage)
             self.daily_wage_map[total_days] = daily_wage
 
-            total_wage += daily_wage
-
-        return total_wage
+            self.total_wage += daily_wage
 
 
-# create multiple company objects
-company_list = [
-    EmployeeWageBuilder("TCS", 20, 20, 100),
-    EmployeeWageBuilder("Infosys", 25, 22, 110),
-    EmployeeWageBuilder("Wipro", 18, 20, 90)
-]
+class EmployeeWageManager:
 
-# compute wages for all companies
-for company in company_list:
-    total_wage = company.compute_monthly_wage()
+    def __init__(self):
+        self.company_list = []
 
-    print(f"\nCompany: {company.company_name}")
-    print("Daily Wages:", company.daily_wages)
-    print("Total Monthly Wage:", total_wage)
+    def add_company(self, company):
+        self.company_list.append(company)
+
+    def compute_all_wages(self):
+        for company in self.company_list:
+            company.compute_monthly_wage()
+
+    def generate_report(self):
+        print("\n===== EMPLOYEE WAGE REPORT =====")
+
+        for company in self.company_list:
+            print(f"\nCompany: {company.company_name}")
+            print("Total Wage:", company.total_wage)
+            print("Daily Wages:", company.daily_wages)
+            print("Daily Wage Map:", company.daily_wage_map)
+
+
+# test
+manager = EmployeeWageManager()
+
+manager.add_company(EmployeeWageBuilder("TCS", 20, 20, 100))
+manager.add_company(EmployeeWageBuilder("Infosys", 25, 22, 110))
+
+manager.compute_all_wages()
+manager.generate_report()
