@@ -1,4 +1,4 @@
-# UC5 – Calculate Daily Wage using OOP Method
+# UC6 – Compute Monthly Wage using Loop and Class Logic
 
 import random
 
@@ -17,23 +17,38 @@ class EmployeeWageBuilder:
     def check_attendance(self):
         return random.randint(0, 2)
 
-    def calculate_daily_wage(self):
-        attendance = self.check_attendance()
-
+    def get_working_hours(self, attendance):
         if attendance == self.FULL_TIME:
-            hours = 8
+            return 8
         elif attendance == self.PART_TIME:
-            hours = 4
+            return 4
         else:
-            hours = 0
+            return 0
 
-        daily_wage = hours * self.wage_per_hour
-        return daily_wage
+    def compute_monthly_wage(self):
+
+        total_days = 0
+        total_hours = 0
+        total_wage = 0
+
+        while total_days < self.max_days and total_hours < self.max_hours:
+
+            total_days += 1
+
+            attendance = self.check_attendance()
+            hours = self.get_working_hours(attendance)
+
+            total_hours += hours
+
+            daily_wage = hours * self.wage_per_hour
+            total_wage += daily_wage
+
+        return total_wage
 
 
 # test
 company = EmployeeWageBuilder("TCS", 20, 20, 100)
 
-wage = company.calculate_daily_wage()
+monthly_wage = company.compute_monthly_wage()
 
-print("Daily Wage:", wage)
+print("Monthly Wage:", monthly_wage)
